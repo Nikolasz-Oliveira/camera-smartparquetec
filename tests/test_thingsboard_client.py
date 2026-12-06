@@ -134,7 +134,7 @@ class ThingsBoardClientTest(unittest.TestCase):
         self.assertEqual([p["values"]["n"] for _, p in self.mqtt.published], [0, 1, 2, 3, 4])
 
     def test_token_errado_nao_marca_como_conectado(self):
-        with self.assertLogs("cameratona", level="ERROR"):
+        with self.assertLogs("camera_smartparquetec", level="ERROR"):
             self.mqtt.simulate_connect(rc=5)
         self.assertFalse(self.tb.connected)
 
@@ -185,7 +185,7 @@ class EventosDaEstrategiaTest(unittest.TestCase):
         def quebra(_):
             raise ValueError("falhou")
         s.add_listener(quebra)
-        with self.assertLogs("cameratona", level="ERROR"):
+        with self.assertLogs("camera_smartparquetec", level="ERROR"):
             for y in (80, 120):
                 s.update([{"id": 1, "bbox": (0, 0, 1, 1), "foot_point": (150, y)}])
         self.assertEqual(s.get_stats(), (1, 0))

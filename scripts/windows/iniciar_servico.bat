@@ -6,14 +6,14 @@ if %errorlevel% neq 0 (
     exit /b
 )
 
-echo Iniciando o Cameratona...
+echo Iniciando a Camera SmartParquetec...
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-  "$t = Get-ScheduledTask -TaskName Cameratona -ErrorAction SilentlyContinue;" ^
+  "$t = Get-ScheduledTask -TaskName CameraSmartParquetec -ErrorAction SilentlyContinue;" ^
   "if (-not $t) { Write-Host 'Servico nao instalado. Rode instalar_servico.ps1 primeiro.' -ForegroundColor Red; exit 1 }" ^
-  "Enable-ScheduledTask -TaskName Cameratona | Out-Null;" ^
-  "Start-ScheduledTask -TaskName Cameratona;" ^
+  "Enable-ScheduledTask -TaskName CameraSmartParquetec | Out-Null;" ^
+  "Start-ScheduledTask -TaskName CameraSmartParquetec;" ^
   "Start-Sleep -Seconds 2;" ^
-  "Write-Host ('Estado: ' + (Get-ScheduledTask -TaskName Cameratona).State) -ForegroundColor Green;" ^
+  "Write-Host ('Estado: ' + (Get-ScheduledTask -TaskName CameraSmartParquetec).State) -ForegroundColor Green;" ^
   "Write-Host 'A IA leva cerca de 30-60 s para carregar. Acompanhe pelo ThingsBoard ou por status_servico.bat.'"
 echo.
 pause

@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Instala o Cameratona para iniciar sozinho com o Windows (sem janela, sem precisar de login).
+  Instala a Camera SmartParquetec para iniciar sozinho com o Windows (sem janela, sem precisar de login).
 
 .DESCRIPTION
   Cria uma tarefa no Agendador de Tarefas do Windows que:
@@ -19,11 +19,11 @@
   Caminho do python.exe. Padrão: venv\Scripts\python.exe ou .venv\Scripts\python.exe do projeto.
 
 .PARAMETER Nome
-  Nome da tarefa. Padrão: Cameratona.
+  Nome da tarefa. Padrão: CameraSmartParquetec.
 #>
 param(
     [string]$Python = "",
-    [string]$Nome = "Cameratona"
+    [string]$Nome = "CameraSmartParquetec"
 )
 
 $ErrorActionPreference = "Stop"
@@ -72,7 +72,7 @@ $settings = New-ScheduledTaskSettingsSet `
 
 Register-ScheduledTask -TaskName $Nome -Action $action -Trigger @($noBoot, $vigia) `
     -Principal $principal -Settings $settings `
-    -Description "Cameratona - contagem de pessoas (envia ao ThingsBoard)" -Force | Out-Null
+    -Description "Camera SmartParquetec - contagem de pessoas (envia ao ThingsBoard)" -Force | Out-Null
 
 Write-Host ""
 Write-Host "Tarefa '$Nome' instalada." -ForegroundColor Green

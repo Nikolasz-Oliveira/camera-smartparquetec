@@ -20,12 +20,18 @@ def _deep_merge(base: dict, override: dict) -> dict:
     return result
 
 
+def _env(name):
+    """Lê SMARTPARQUETEC_<name>; aceita também o nome antigo CAMERATONA_<name>."""
+    return os.environ.get(f"SMARTPARQUETEC_{name}") or os.environ.get(f"CAMERATONA_{name}")
+
+
 class ConfigLoader:
     """
     Ordem de prioridade (a última vence):
       1. config/settings.json        -> versionado no git, sem segredos
       2. config/settings.local.json  -> opcional, ignorado pelo git (credenciais, IP local...)
-      3. Variáveis de ambiente CAMERATONA_CAM_USER / CAMERATONA_CAM_PASSWORD / CAMERATONA_TB_TOKEN
+      3. Variáveis de ambiente SMARTPARQUETEC_CAM_USER / SMARTPARQUETEC_CAM_PASSWORD /
+         SMARTPARQUETEC_TB_TOKEN (os nomes antigos CAMERATONA_* também funcionam)
     """
 
     def __init__(self, config_path=DEFAULT_CONFIG_PATH, local_path=LOCAL_CONFIG_PATH):
@@ -44,14 +50,14 @@ class ConfigLoader:
                 config = _deep_merge(config, json.load(f))
 
         cam = config.setdefault("camera", {})
-        if os.environ.get("CAMERATONA_CAM_USER"):
-            cam["user"] = os.environ["CAMERATONA_CAM_USER"]
-        if os.environ.get("CAMERATONA_CAM_PASSWORD"):
-            cam["password"] = os.environ["CAMERATONA_CAM_PASSWORD"]
+        if _env("CAM_USER"):
+            cam["user"] = _env("CAM_USER")
+        if _env("CAM_PASSWORD"):
+            cam["password"] = _env("CAM_PASSWORD")
 
         tb = config.setdefault("thingsboard", {})
-        if os.environ.get("CAMERATONA_TB_TOKEN"):
-            tb["access_token"] = os.environ["CAMERATONA_TB_TOKEN"]
+        if _env("TB_TOKEN"):
+            tb["access_token"] = _env("TB_TOKEN")
 
         return config
 

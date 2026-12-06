@@ -5,7 +5,7 @@ from config.config_loader import Config
 
 class Renderer:
     def __init__(self):
-        self.window_name = Config.ui.get("window_name", "Cameratona Analytics")
+        self.window_name = Config.ui.get("window_name", "Camera SmartParquetec")
         self.text_color = tuple(Config.ui.get("colors", {}).get("text", [255, 255, 255]))
         self.geom_color = tuple(Config.ui.get("colors", {}).get("line", [0, 255, 255]))
 
