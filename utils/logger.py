@@ -63,4 +63,4 @@ logging.basicConfig(
 )
 
 # Exporta a instância pronta para uso
-logger = logging.getLogger("cameratona")
+logger = logging.getLogger("camera_smartparquetec")

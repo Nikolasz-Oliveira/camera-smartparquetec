@@ -1,0 +1,25 @@
+# Serviço systemd para Linux (ex.: mini-PC / Jetson na estrada).
+#
+# Instalação (ajuste User e os caminhos):
+#   sudo cp scripts/linux/camera-smartparquetec.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now camera-smartparquetec
+#   journalctl -u camera-smartparquetec -f        # acompanhar (ou logs/ no projeto)
+[Unit]
+Description=Camera SmartParquetec - contagem de pessoas (envia ao ThingsBoard)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=smartparquetec
+WorkingDirectory=/opt/camera-smartparquetec
+ExecStart=/opt/camera-smartparquetec/venv/bin/python main.py --headless
+Restart=always
+RestartSec=10
+# SIGTERM -> encerramento limpo (salva os totais e esvazia a fila do ThingsBoard)
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

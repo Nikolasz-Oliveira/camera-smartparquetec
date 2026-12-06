@@ -59,7 +59,7 @@ class StateStoreTest(unittest.TestCase):
     def test_arquivo_corrompido_vira_backup(self):
         self.path.parent.mkdir(parents=True)
         self.path.write_text("{ quebrado")
-        with self.assertLogs("cameratona", level="ERROR"):
+        with self.assertLogs("camera_smartparquetec", level="ERROR"):
             self.assertEqual(StateStore(self.path).load(), {})
         self.assertTrue(self.path.with_suffix(".corrompido.json").exists())
 

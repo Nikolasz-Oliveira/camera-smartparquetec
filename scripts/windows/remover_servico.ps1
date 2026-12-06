@@ -1,11 +1,11 @@
 ﻿<#
 .SYNOPSIS
-  Para e remove a tarefa do Cameratona criada por instalar_servico.ps1.
+  Para e remove a tarefa da Camera SmartParquetec criada por instalar_servico.ps1.
 
   Execute num PowerShell COMO ADMINISTRADOR:
     powershell -ExecutionPolicy Bypass -File scripts\windows\remover_servico.ps1
 #>
-param([string]$Nome = "Cameratona")
+param([string]$Nome = "CameraSmartParquetec")
 
 $ErrorActionPreference = "Stop"
 

@@ -1,6 +1,6 @@
 @echo off
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-  "$t = Get-ScheduledTask -TaskName Cameratona -ErrorAction SilentlyContinue;" ^
+  "$t = Get-ScheduledTask -TaskName CameraSmartParquetec -ErrorAction SilentlyContinue;" ^
   "if (-not $t) { Write-Host 'Servico nao instalado.' -ForegroundColor Yellow }" ^
   "else { $i = $t | Get-ScheduledTaskInfo;" ^
   "  Write-Host ('Estado         : ' + $t.State);" ^

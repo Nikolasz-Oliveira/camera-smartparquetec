@@ -35,7 +35,7 @@
     "host": "192.168.1.119",
     "port": 1883,
     "access_token": "",
-    "client_id": "cameratona",
+    "client_id": "camera-smartparquetec",
     "summary_interval_s": 10,
     "queue_max": 10000
   },

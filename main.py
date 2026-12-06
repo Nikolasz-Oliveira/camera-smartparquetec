@@ -12,7 +12,7 @@ from core.video.rtsp_stream import RTSPStream
 from utils.logger import logger
 
 
-class CameratonaApp:
+class CameraSmartParquetecApp:
     def __init__(self, headless=False):
         self.headless = headless
         self.running = False
@@ -211,7 +211,7 @@ class CameratonaApp:
 
 
 def _parse_args():
-    parser = argparse.ArgumentParser(description="Cameratona - contagem de pessoas por câmera IP")
+    parser = argparse.ArgumentParser(description="Camera SmartParquetec - contagem de pessoas por câmera IP")
     parser.add_argument("--headless", action="store_true",
                         help="roda sem janela (modo serviço); também ativável com ui.show_window=false")
     return parser.parse_args()
@@ -239,7 +239,7 @@ def main():
         signal.signal(signal.SIGBREAK, ao_receber_sinal)
 
     while not parada_pedida.is_set():
-        app = CameratonaApp(headless=headless)
+        app = CameraSmartParquetecApp(headless=headless)
         try:
             app.iniciar()
             break  # saiu normalmente (Q na janela ou sinal de parada)

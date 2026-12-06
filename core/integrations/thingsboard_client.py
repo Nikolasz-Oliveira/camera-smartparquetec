@@ -26,7 +26,7 @@ def _now_ms():
 
 
 class ThingsBoardClient:
-    def __init__(self, host, port, access_token, client_id="cameratona",
+    def __init__(self, host, port, access_token, client_id="camera-smartparquetec",
                  queue_max=10000, publish_timeout_s=5.0):
         self.host = host
         self.port = int(port)
@@ -180,7 +180,7 @@ def create_thingsboard_client():
     token = cfg.get("access_token", "")
     if not token:
         logger.warning("ThingsBoard: sem access_token (defina no settings.local.json ou "
-                       "CAMERATONA_TB_TOKEN). Os dados não serão enviados.")
+                       "SMARTPARQUETEC_TB_TOKEN). Os dados não serão enviados.")
         return NullThingsBoardClient()
 
     try:
@@ -193,6 +193,6 @@ def create_thingsboard_client():
         host=cfg.get("host", "192.168.1.119"),
         port=cfg.get("port", 1883),
         access_token=token,
-        client_id=cfg.get("client_id", "cameratona"),
+        client_id=cfg.get("client_id", "camera-smartparquetec"),
         queue_max=cfg.get("queue_max", 10000),
     )

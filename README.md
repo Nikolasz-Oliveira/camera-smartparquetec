@@ -1,4 +1,4 @@
-# Cameratona
+# Camera SmartParquetec
 
 Detecção e contagem de pessoas em câmera IP (RTSP) usando YOLO + rastreamento (BoT-SORT).
 As pessoas são reconhecidas apenas **como pessoas**, sem identificar quem é cada uma.
@@ -47,18 +47,18 @@ Não coloque usuário/senha no `settings.json`. Use uma das opções:
   ```json
   { "camera": { "ip": "192.168.1.110", "user": "admin", "password": "minha-senha" } }
   ```
-- **Variáveis de ambiente**: `CAMERATONA_CAM_USER` e `CAMERATONA_CAM_PASSWORD`.
+- **Variáveis de ambiente**: `SMARTPARQUETEC_CAM_USER` e `SMARTPARQUETEC_CAM_PASSWORD` (os nomes antigos `CAMERATONA_*` também funcionam).
 
 A senha aparece mascarada (`****`) nos logs.
 
 ## ThingsBoard (Parquetec)
 
-O Cameratona envia **apenas números e eventos** (nunca imagens) para o ThingsBoard via MQTT
+A Camera SmartParquetec envia **apenas números e eventos** (nunca imagens) para o ThingsBoard via MQTT
 (`192.168.1.119:1883`, rede interna).
 
 1. No ThingsBoard: **Entities → Devices → +** e crie o device (ex.: `Camera-Estrada-01`).
 2. Abra o device → **Copy access token**.
-3. Coloque o token no `config/settings.local.json` (ou na variável `CAMERATONA_TB_TOKEN`):
+3. Coloque o token no `config/settings.local.json` (ou na variável `SMARTPARQUETEC_TB_TOKEN`):
    ```json
    { "thingsboard": { "access_token": "SEU_TOKEN_AQUI" } }
    ```
@@ -130,7 +130,7 @@ Num PowerShell **como Administrador**, na pasta do projeto:
 powershell -ExecutionPolicy Bypass -File scripts\windows\instalar_servico.ps1
 ```
 
-Isso cria a tarefa **Cameratona** no Agendador de Tarefas: inicia no boot (sem precisar de login),
+Isso cria a tarefa **CameraSmartParquetec** no Agendador de Tarefas: inicia no boot (sem precisar de login),
 roda `python main.py --headless` do `venv` do projeto e, a cada 5 min, inicia de novo se tiver
 fechado. Erros comuns (ex.: falha da GPU) são tratados pelo próprio programa, que se reinicia
 sozinho em 30 s mantendo os totais.
@@ -147,10 +147,10 @@ Os mesmos comandos pelo PowerShell:
 
 | Ação | Comando (PowerShell como Administrador) |
 |---|---|
-| Iniciar agora | `Start-ScheduledTask -TaskName Cameratona` |
-| Parar de vez | `Disable-ScheduledTask -TaskName Cameratona; Stop-ScheduledTask -TaskName Cameratona` |
-| Voltar a rodar | `Enable-ScheduledTask -TaskName Cameratona; Start-ScheduledTask -TaskName Cameratona` |
-| Status | `Get-ScheduledTask -TaskName Cameratona \| Get-ScheduledTaskInfo` |
+| Iniciar agora | `Start-ScheduledTask -TaskName CameraSmartParquetec` |
+| Parar de vez | `Disable-ScheduledTask -TaskName CameraSmartParquetec; Stop-ScheduledTask -TaskName CameraSmartParquetec` |
+| Voltar a rodar | `Enable-ScheduledTask -TaskName CameraSmartParquetec; Start-ScheduledTask -TaskName CameraSmartParquetec` |
+| Status | `Get-ScheduledTask -TaskName CameraSmartParquetec \| Get-ScheduledTaskInfo` |
 | Remover | `powershell -ExecutionPolicy Bypass -File scripts\windows\remover_servico.ps1` |
 
 Só `Stop-ScheduledTask` não basta para parar: a verificação de 5 min inicia de novo.
@@ -159,9 +159,21 @@ Não rode os dois ao mesmo tempo (contaria em dobro).
 
 Acompanhe pelo log em `logs/fluxo_AAAA-MM-DD.log` ou pelo ThingsBoard (`camera_online`, `ia_pronta`).
 
+### Migrando do nome antigo (Cameratona)
+
+Se o serviço foi instalado com o nome antigo, troque-o uma vez (PowerShell como Administrador,
+na pasta do projeto):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\windows\remover_servico.ps1 -Nome Cameratona
+powershell -ExecutionPolicy Bypass -File scripts\windows\instalar_servico.ps1
+```
+
+Os totais (`data/estado.json`), o token e a linha salva não são afetados.
+
 ### Linux
 
-Veja `scripts/linux/cameratona.service` (systemd).
+Veja `scripts/linux/camera-smartparquetec.service` (systemd).
 
 ### Modo sem janela manual
 
